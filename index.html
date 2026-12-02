@@ -4,9 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free Creator RPM Calculator. Estimate YouTube, TikTok, Facebook and website earnings by country and content category.">
+<meta name="description" content="Free Creator RPM Calculator. Estimate YouTube Shorts, YouTube Long Videos, Facebook Reels, Facebook Videos, TikTok and website earnings by country and category.">
 <meta name="theme-color" content="#080b18">
 <title>Creator RPM Calculator | Estimate Your Earnings</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -78,9 +79,10 @@ details p{font-size:13px;color:#a6b1ca;margin:12px 0 0}
 .cta p{color:#aab5ce;font-size:14px;margin:0 0 22px}
 footer{border-top:1px solid #202945;padding:28px 0;color:#8290ac;font-size:12px}
 .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer a{color:#aab5ce}
+
 @media(max-width:750px){
- nav{gap:12px}nav a:not(.nav-btn){display:none}
+ nav{gap:12px}
+ nav a:not(.nav-btn){display:none}
  .hero{padding:65px 5px 50px}
  .platform-grid{grid-template-columns:1fr 1fr}
  .grid{grid-template-columns:1fr}
@@ -95,6 +97,7 @@ footer a{color:#aab5ce}
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
 
@@ -128,7 +131,7 @@ footer a{color:#aab5ce}
 <div class="platform-card">
 <div class="platform-icon">▶</div>
 <h3>YouTube</h3>
-<p>Estimate revenue from monetized video views.</p>
+<p>Estimate revenue from Shorts and long-form videos.</p>
 </div>
 <div class="platform-card">
 <div class="platform-icon">♪</div>
@@ -138,7 +141,7 @@ footer a{color:#aab5ce}
 <div class="platform-card">
 <div class="platform-icon">f</div>
 <h3>Facebook</h3>
-<p>Explore estimated Facebook content earnings.</p>
+<p>Estimate revenue from Reels and long videos.</p>
 </div>
 <div class="platform-card">
 <div class="platform-icon">⌘</div>
@@ -151,42 +154,80 @@ footer a{color:#aab5ce}
 <section class="calculator-section" id="calculator">
 <div class="calculator-heading">
 <h2>Creator Earnings Calculator</h2>
-<p>Select your platform, country and category. Enter your monthly views.</p>
+<p>Select your platform, content format, country and category. Enter your monthly views.</p>
 </div>
+
 <div class="grid">
 <section class="card">
 <h2>Calculate Your Earnings</h2>
+
 <div class="platforms">
 <button class="active" data-platform="YouTube">▶ YouTube</button>
 <button data-platform="TikTok">♪ TikTok</button>
 <button data-platform="Facebook">f Facebook</button>
 <button data-platform="Website">⌘ Website</button>
 </div>
-<label>Audience Country</label>
+
+<label id="formatLabel" for="contentFormat">Content Format</label>
+<select id="contentFormat"></select>
+
+<label for="country">Audience Country</label>
 <select id="country"></select>
-<label>Content Category</label>
+
+<label for="category">Content Category</label>
 <select id="category">
-<option>Entertainment</option><option>Finance</option><option>Technology</option><option>Education</option><option>Gaming</option><option>Health</option><option>Business</option><option>News</option><option>Movies</option><option>Food</option><option>Travel</option><option>Lifestyle</option><option>Sports</option><option>Beauty</option><option>Parenting</option><option>Automotive</option>
+<option>Entertainment</option>
+<option>Finance</option>
+<option>Technology</option>
+<option>Education</option>
+<option>Gaming</option>
+<option>Health</option>
+<option>Business</option>
+<option>News</option>
+<option>Movies</option>
+<option>Food</option>
+<option>Travel</option>
+<option>Lifestyle</option>
+<option>Sports</option>
+<option>Beauty</option>
+<option>Parenting</option>
+<option>Automotive</option>
 </select>
-<label>Monthly Views / Pageviews</label>
+
+<label for="views">Monthly Views / Pageviews</label>
 <input id="views" type="number" min="0" value="1000000">
-<p class="muted" id="hint">Enter monetized video views.</p>
+
+<p class="muted" id="hint">Enter monetized YouTube Shorts views.</p>
 <p class="muted">RPM is selected automatically. You do not need to enter it.</p>
 </section>
 
 <section class="card">
 <h2>Estimated Earnings</h2>
 <p class="muted">Estimated Monthly Revenue</p>
-<div class="amount" id="monthly">$2,000.00</div>
+<div class="amount" id="monthly">$200.00</div>
 <p class="muted" id="context"></p>
+
 <div class="stats">
-<div class="stat"><small>Estimated RPM</small><strong id="rpm">$2.00</strong></div>
-<div class="stat"><small>Estimated Yearly</small><strong id="yearly">$24,000</strong></div>
-<div class="stat"><small>Views Entered</small><strong id="viewCount">1,000,000</strong></div>
-<div class="stat"><small>Revenue Per 100K Views</small><strong id="per100k">$200</strong></div>
+<div class="stat">
+<small>Estimated RPM</small>
+<strong id="rpm">$0.20</strong>
 </div>
+<div class="stat">
+<small>Estimated Yearly</small>
+<strong id="yearly">$2,400.00</strong>
+</div>
+<div class="stat">
+<small>Views Entered</small>
+<strong id="viewCount">1,000,000</strong>
+</div>
+<div class="stat">
+<small>Revenue Per 100K Views</small>
+<strong id="per100k">$20.00</strong>
+</div>
+</div>
+
 <div class="disclaimer">
-These are illustrative estimates, not official or guaranteed platform rates. Actual RPM depends on audience, monetization eligibility, content format, advertiser demand and other factors. TikTok estimates apply only to qualified views in eligible programs. Website estimates use monetized pageviews.
+These are illustrative estimates, not official or guaranteed platform rates. Actual RPM depends on audience, monetization eligibility, content format, advertiser demand and other factors. YouTube Shorts and long-form videos can have very different RPMs. Facebook Reels and long videos can also have different earnings. TikTok estimates apply only to qualified views in eligible programs. Website estimates use monetized pageviews. Format multipliers are sample assumptions, not verified platform averages.
 </div>
 </section>
 </div>
@@ -206,7 +247,7 @@ These are illustrative estimates, not official or guaranteed platform rates. Act
 <div class="info-card">
 <div class="number">STEP 02</div>
 <h3>Select Your Audience</h3>
-<p>Choose the country where your audience is located and select your content category.</p>
+<p>Choose your audience country, content category and available video format.</p>
 </div>
 <div class="info-card">
 <div class="number">STEP 03</div>
@@ -230,7 +271,7 @@ These are illustrative estimates, not official or guaranteed platform rates. Act
 <div class="info-card">
 <div class="platform-icon">📊</div>
 <h3>Category-Based RPM</h3>
-<p>Compare illustrative RPM estimates across different content categories.</p>
+<p>Compare illustrative RPM estimates across different content categories and formats.</p>
 </div>
 <div class="info-card">
 <div class="platform-icon">⚡</div>
@@ -245,27 +286,43 @@ These are illustrative estimates, not official or guaranteed platform rates. Act
 <h2>Frequently Asked Questions</h2>
 <p>Learn more about RPM and estimated creator earnings.</p>
 </div>
+
 <div class="faq-list">
 <details>
 <summary>What is RPM?</summary>
 <p>RPM means Revenue Per Mille. It represents estimated revenue earned per 1,000 views or pageviews, depending on the platform and measurement method.</p>
 </details>
+
 <details>
 <summary>How does this calculator estimate earnings?</summary>
-<p>It uses illustrative RPM assumptions based on the selected platform, audience country and content category. It multiplies your views by the estimated RPM and divides by 1,000.</p>
+<p>It uses illustrative RPM assumptions based on the selected platform, audience country, content category and format. It multiplies your views by the estimated RPM and divides by 1,000.</p>
 </details>
+
 <details>
 <summary>Are these official platform RPM rates?</summary>
 <p>No. These are illustrative estimates, not official or guaranteed rates. Your actual earnings may be different.</p>
 </details>
+
 <details>
 <summary>Why does audience country matter?</summary>
 <p>Advertising demand and advertiser spending vary across countries. This can affect the revenue creators receive from monetized content.</p>
 </details>
+
+<details>
+<summary>What is the difference between YouTube Shorts and Long Videos?</summary>
+<p>They use different monetization systems and can have very different RPMs. Select the format to see a separate illustrative estimate.</p>
+</details>
+
+<details>
+<summary>What is the difference between Facebook Reels and Long Videos?</summary>
+<p>Facebook monetization and earnings can vary by content format and eligibility. This calculator provides separate illustrative estimates for Reels and long videos.</p>
+</details>
+
 <details>
 <summary>Does TikTok calculate all views as qualified views?</summary>
 <p>No. TikTok Creator Rewards eligibility rules apply. The estimate is intended for qualified views on eligible videos, not every video view.</p>
 </details>
+
 <details>
 <summary>Can I use this calculator for website earnings?</summary>
 <p>Yes. Select Website and enter your monthly monetized pageviews to get an illustrative revenue estimate.</p>
@@ -285,6 +342,7 @@ These are illustrative estimates, not official or guaranteed platform rates. Act
 <div>Estimates are illustrative and shown in USD.</div>
 </div>
 </footer>
+
 </div>
 
 <script>
@@ -314,22 +372,84 @@ function countryFactor(code){
  return 0.13;
 }
 
+/* Base illustrative RPM assumptions */
 const rates={
- YouTube:{Entertainment:2,Finance:12,Technology:5.5,Education:4.5,Gaming:2.2,Health:5.5,Business:8,News:2.5,Movies:1.8,Food:3.2,Travel:4.5,Lifestyle:3,Sports:2.8,Beauty:3.2,Parenting:3.5,Automotive:5},
- TikTok:{Entertainment:.45,Finance:.75,Technology:.60,Education:.55,Gaming:.35,Health:.50,Business:.65,News:.25,Movies:.25,Food:.35,Travel:.45,Lifestyle:.35,Sports:.30,Beauty:.40,Parenting:.35,Automotive:.45},
- Facebook:{Entertainment:1.2,Finance:4.5,Technology:2.8,Education:2.4,Gaming:1,Health:2.5,Business:3.8,News:1.1,Movies:.9,Food:1.8,Travel:2.2,Lifestyle:1.6,Sports:1.3,Beauty:1.8,Parenting:1.7,Automotive:2.5},
- Website:{Entertainment:4,Finance:22,Technology:12,Education:8,Gaming:5,Health:12,Business:18,News:5,Movies:3,Food:7,Travel:10,Lifestyle:6,Sports:6,Beauty:7,Parenting:6,Automotive:11}
+ YouTube:{
+  Entertainment:2,Finance:12,Technology:5.5,Education:4.5,Gaming:2.2,Health:5.5,Business:8,News:2.5,Movies:1.8,Food:3.2,Travel:4.5,Lifestyle:3,Sports:2.8,Beauty:3.2,Parenting:3.5,Automotive:5
+ },
+ TikTok:{
+  Entertainment:.45,Finance:.75,Technology:.60,Education:.55,Gaming:.35,Health:.50,Business:.65,News:.25,Movies:.25,Food:.35,Travel:.45,Lifestyle:.35,Sports:.30,Beauty:.40,Parenting:.35,Automotive:.45
+ },
+ Facebook:{
+  Entertainment:1.2,Finance:4.5,Technology:2.8,Education:2.4,Gaming:1,Health:2.5,Business:3.8,News:1.1,Movies:.9,Food:1.8,Travel:2.2,Lifestyle:1.6,Sports:1.3,Beauty:1.8,Parenting:1.7,Automotive:2.5
+ },
+ Website:{
+  Entertainment:4,Finance:22,Technology:12,Education:8,Gaming:5,Health:12,Business:18,News:5,Movies:3,Food:7,Travel:10,Lifestyle:6,Sports:6,Beauty:7,Parenting:6,Automotive:11
+ }
 };
 
+/*
+These are sample format multipliers, not official platform rates.
+They can be adjusted when better RPM data becomes available.
+*/
+const formatFactors={
+ YouTube:{
+  "Shorts":0.10,
+  "Long Videos":1
+ },
+ Facebook:{
+  "Reels":0.25,
+  "Long Videos":1
+ },
+ TikTok:{
+  "Videos":1
+ },
+ Website:{
+  "Pageviews":1
+ }
+};
+
+function setFormats(selectedPlatform){
+ const formatSelect=document.getElementById("contentFormat");
+ const formatLabel=document.getElementById("formatLabel");
+
+ const formats={
+  YouTube:["Shorts","Long Videos"],
+  Facebook:["Reels","Long Videos"],
+  TikTok:["Videos"],
+  Website:["Pageviews"]
+ };
+
+ formatSelect.innerHTML="";
+
+ formats[selectedPlatform].forEach(format=>{
+  const option=document.createElement("option");
+  option.value=format;
+  option.textContent=format;
+  formatSelect.appendChild(option);
+ });
+
+ const showFormat=selectedPlatform==="YouTube" || selectedPlatform==="Facebook";
+
+ formatLabel.style.display=showFormat?"block":"none";
+ formatSelect.style.display=showFormat?"block":"none";
+}
+
 function money(value){
- return "$"+value.toLocaleString("en-US",{maximumFractionDigits:2,minimumFractionDigits:2});
+ return "$"+value.toLocaleString("en-US",{
+  maximumFractionDigits:2,
+  minimumFractionDigits:2
+ });
 }
 
 function update(){
  const code=country.value;
  const category=document.getElementById("category").value;
  const views=Math.max(0,Number(document.getElementById("views").value)||0);
- const rpm=rates[platform][category]*countryFactor(code);
+ const format=document.getElementById("contentFormat").value;
+
+ const formatFactor=formatFactors[platform][format];
+ const rpm=rates[platform][category]*countryFactor(code)*formatFactor;
  const monthly=views/1000*rpm;
 
  document.getElementById("monthly").textContent=money(monthly);
@@ -337,19 +457,38 @@ function update(){
  document.getElementById("yearly").textContent=money(monthly*12);
  document.getElementById("viewCount").textContent=views.toLocaleString("en-US");
  document.getElementById("per100k").textContent=money(rpm*100);
- document.getElementById("context").textContent=platform+" · "+displayNames.of(code)+" · "+category;
 
- document.getElementById("hint").textContent=
- platform==="Website"?"Enter monthly monetized pageviews.":
- platform==="TikTok"?"Enter qualified views on eligible Creator Rewards videos.":
- "Enter monetized video views. Shorts and long-form RPM can differ.";
+ document.getElementById("context").textContent=
+  platform+" · "+format+" · "+displayNames.of(code)+" · "+category;
+
+ let hint="";
+
+ if(platform==="Website"){
+  hint="Enter monthly monetized pageviews.";
+ }else if(platform==="TikTok"){
+  hint="Enter qualified views on eligible Creator Rewards videos.";
+ }else if(format==="Shorts"){
+  hint="Enter monetized YouTube Shorts views.";
+ }else if(format==="Reels"){
+  hint="Enter monetized Facebook Reels views.";
+ }else{
+  hint="Enter monetized long-form video views.";
+ }
+
+ document.getElementById("hint").textContent=hint;
 }
 
 document.querySelectorAll("[data-platform]").forEach(button=>{
  button.addEventListener("click",()=>{
   platform=button.dataset.platform;
-  document.querySelectorAll("[data-platform]").forEach(b=>b.classList.remove("active"));
+
+  document.querySelectorAll("[data-platform]").forEach(b=>{
+   b.classList.remove("active");
+  });
+
   button.classList.add("active");
+
+  setFormats(platform);
   update();
  });
 });
@@ -357,7 +496,11 @@ document.querySelectorAll("[data-platform]").forEach(button=>{
 country.addEventListener("change",update);
 document.getElementById("category").addEventListener("change",update);
 document.getElementById("views").addEventListener("input",update);
+document.getElementById("contentFormat").addEventListener("change",update);
+
+setFormats(platform);
 update();
 </script>
+
 </body>
 </html>
