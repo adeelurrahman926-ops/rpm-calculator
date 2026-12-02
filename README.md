@@ -1,25 +1,15 @@
 # Creator RPM Calculator
 
-A mobile-friendly earnings estimator for YouTube, TikTok, Facebook and websites.
+A mobile-friendly static earnings estimator for YouTube, TikTok, Facebook and websites.
 
-## Features
-
-- 249 country and territory entries
-- Four supported platforms
-- 16 content categories
-- Automatic RPM estimation
-- Monthly and yearly earnings calculation
-- Responsive mobile-friendly design
+## Run locally
+Open `index.html` in a browser.
 
 ## Deploy to Vercel
+1. Upload these files to a new GitHub repository.
+2. In Vercel, import that repository.
+3. Keep Framework Preset as Other. No build command or output directory is required.
+4. Deploy.
 
-1. Upload all project files to GitHub.
-2. Import the GitHub repository into Vercel.
-3. Select Framework Preset: Other.
-4. Leave Build Command empty.
-5. Leave Output Directory empty.
-6. Click Deploy.
-
-## Important
-
-RPM values are illustrative estimates, not official platform rates. Country multipliers are broad market assumptions. Actual earnings can vary.
+## Important data limitation
+The RPM values are illustrative planning benchmarks, not official or guaranteed rates. The country multipliers are broad market tiers, not a verified per-country rate feed. Update the `base` rates and `countryFactor()` function in `index.html` when you obtain reliable market data. TikTok rates apply only to qualified views in eligible Creator Rewards markets. Website estimates use monetized pageviews.

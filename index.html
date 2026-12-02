@@ -1,506 +1,91 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head><meta name="google-site-verification" content="J-jFk2sK6aqp2D6FT7h9_SVx3mt9rX5eYeAHIJ4W4iY" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free Creator RPM Calculator. Estimate YouTube Shorts, YouTube Long Videos, Facebook Reels, Facebook Videos, TikTok and website earnings by country and category.">
-<meta name="theme-color" content="#080b18">
-<title>Creator RPM Calculator | Estimate Your Earnings</title>
-
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Estimate creator and website earnings by platform, audience country, content category and views.">
+<title>Creator RPM Calculator</title>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080b18;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1150px;margin:auto;padding:0 20px}
-header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202945}
-.brand{font-size:19px;font-weight:800;letter-spacing:-.5px}
-.brand span{color:#9a7bff}
-nav{display:flex;gap:25px;align-items:center}
-nav a{font-size:13px;color:#aab5ce}
-nav a:hover{color:white}
-.nav-btn{background:#7655ed;color:white;padding:10px 17px;border-radius:9px;font-weight:bold}
-.hero{position:relative;text-align:center;padding:85px 10px 65px;overflow:hidden}
-.hero:before{content:"";position:absolute;width:450px;height:300px;background:#6038d7;filter:blur(150px);opacity:.22;top:-120px;left:50%;transform:translateX(-50%);pointer-events:none}
-.eyebrow{display:inline-block;padding:7px 14px;border:1px solid #42346d;background:#21183c;color:#c3b2ff;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
-.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.12;letter-spacing:-2px;max-width:850px;margin:23px auto 18px}
-.gradient{background:linear-gradient(90deg,#9c82ff,#54c9f5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:650px;margin:0 auto;color:#a6b1ca;font-size:16px}
-.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
-.primary-btn,.secondary-btn{display:inline-block;padding:14px 23px;border-radius:10px;font-weight:bold;font-size:14px}
-.primary-btn{background:linear-gradient(110deg,#7855ed,#4d85ed);color:white;box-shadow:0 8px 30px #6544d344}
-.secondary-btn{border:1px solid #35415f;color:#dce3f5}
-.trust{margin-top:25px;color:#8491ad;font-size:12px}
-.platform-section{padding:35px 0 65px}
-.section-heading{text-align:center;margin-bottom:28px}
-.section-heading h2{font-size:29px;letter-spacing:-.7px;margin:0 0 8px}
-.section-heading p{color:#929fba;font-size:14px;margin:0}
-.platform-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.platform-card{background:linear-gradient(145deg,#151d35,#101629);border:1px solid #273451;border-radius:16px;padding:22px 17px;transition:.2s}
-.platform-card:hover{transform:translateY(-4px);border-color:#8266ed}
-.platform-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#25204a;font-size:22px;margin-bottom:14px}
-.platform-card h3{margin:0 0 5px;font-size:17px}
-.platform-card p{margin:0;color:#929fba;font-size:12px}
-.calculator-section{padding:40px 0 75px;scroll-margin-top:20px}
-.calculator-heading{text-align:center;margin-bottom:28px}
-.calculator-heading h2{font-size:32px;margin:0 0 7px}
-.calculator-heading p{color:#9aa7c1;margin:0;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:linear-gradient(145deg,#151e35,#101629);border:1px solid #293653;border-radius:19px;padding:25px}
-.card h2{font-size:19px;margin:0 0 20px}
-.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-button{padding:13px;border-radius:10px;border:1px solid #354565;background:#0d1528;color:white;font-size:14px;cursor:pointer;transition:.2s}
-button:hover{border-color:#8c78ff}
-button.active{background:linear-gradient(110deg,#6549c8,#385fba);border-color:#a18aff}
-label{display:block;margin:18px 0 7px;font-size:13px;color:#c8d2e6}
-select,input{width:100%;padding:14px;border-radius:10px;border:1px solid #354565;background:#0b1426;color:white;font-size:14px;outline:none}
-select:focus,input:focus{border-color:#9278ff}
-.muted{color:#9eabc4;font-size:12px}
-.amount{font-size:clamp(32px,5vw,43px);color:#62e0ad;font-weight:bold;margin:7px 0;overflow-wrap:anywhere}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
-.stat{background:#0b1426;padding:15px;border-radius:12px;border:1px solid #263550}
-.stat small{color:#9eabc4;font-size:12px}
-.stat strong{display:block;font-size:19px;margin-top:6px;overflow-wrap:anywhere}
-.disclaimer{border-top:1px solid #263550;margin-top:20px;padding-top:15px;font-size:11px;color:#9eabc4;line-height:1.7}
-.info-section{padding:65px 0}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.info-card{background:#121a2d;border:1px solid #273451;border-radius:15px;padding:23px}
-.info-card .number{font-size:13px;color:#a58aff;font-weight:bold}
-.info-card h3{font-size:17px;margin:10px 0 7px}
-.info-card p{font-size:13px;color:#9eabc4;margin:0}
-.faq-section{padding:55px 0 75px}
-.faq-list{max-width:800px;margin:auto}
-details{background:#121a2d;border:1px solid #293653;border-radius:12px;margin-bottom:11px;padding:17px 19px}
-summary{cursor:pointer;font-weight:bold;font-size:14px}
-details p{font-size:13px;color:#a6b1ca;margin:12px 0 0}
-.cta{margin:10px 0 70px;padding:40px 20px;text-align:center;background:linear-gradient(120deg,#211b45,#14294b);border:1px solid #41396c;border-radius:20px}
-.cta h2{font-size:27px;margin:0 0 8px}
-.cta p{color:#aab5ce;font-size:14px;margin:0 0 22px}
-footer{border-top:1px solid #202945;padding:28px 0;color:#8290ac;font-size:12px}
-.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-
-@media(max-width:750px){
- nav{gap:12px}
- nav a:not(.nav-btn){display:none}
- .hero{padding:65px 5px 50px}
- .platform-grid{grid-template-columns:1fr 1fr}
- .grid{grid-template-columns:1fr}
- .info-grid{grid-template-columns:1fr}
- .card{padding:19px}
- .section-heading h2,.calculator-heading h2{font-size:25px}
-}
-@media(max-width:380px){
- .wrap{padding:0 13px}
- .platform-card{padding:16px 12px}
- .hero h1{font-size:34px}
-}
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--text:#f4f7ff;--muted:#9eabc4;--line:#263550;--accent:#8b9cff;--green:#56d6a0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1b2850 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:44px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8b9cff,#54d6b0);display:grid;place-items:center;color:#081020;font-weight:900}.tag{color:#b9c5dc;font-size:12px;border:1px solid var(--line);padding:7px 11px;border-radius:99px}
+.hero{text-align:center;margin:0 auto 30px;max-width:720px}.eyebrow{color:#a9b5ff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);margin:0 auto;max-width:610px}
+.grid{display:grid;grid-template-columns:1.02fr .98fr;gap:18px;align-items:start}.card{background:linear-gradient(180deg,rgba(24,35,58,.96),rgba(18,26,45,.98));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0002}.card h2{font-size:18px;margin:0 0 18px}.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}.platform{border:1px solid var(--line);background:#0e1729;color:var(--muted);padding:12px 5px;border-radius:12px;cursor:pointer;font-weight:700}.platform.active{border-color:var(--accent);background:#27345b;color:white;box-shadow:inset 0 0 0 1px #8b9cff55}.platform span{display:block;font-size:20px;margin-bottom:3px}
+label{display:block;color:#c8d2e6;font-size:12px;font-weight:700;margin:14px 0 7px}input,select{width:100%;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:#0b1426;color:var(--text);font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{font-size:11px;color:var(--muted);margin-top:7px}.result{position:sticky;top:18px}.result-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.pill{font-size:11px;color:#8ce2bc;background:#173a35;padding:6px 9px;border-radius:99px}.amount{font-size:clamp(36px,6vw,50px);font-weight:850;letter-spacing:-.04em;margin:7px 0;color:var(--green)}.sub{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.stat{background:#0d1729;border:1px solid var(--line);border-radius:13px;padding:14px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:4px}.bar{height:8px;border-radius:99px;background:#263550;overflow:hidden;margin-top:18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8b9cff,#56d6a0);width:60%}.disclaimer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.info{margin-top:18px;color:var(--muted);font-size:12px}.footer{text-align:center;color:#71809b;font-size:11px;margin-top:30px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.result{position:static}.top{margin-bottom:30px}.card{padding:18px}.platforms{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
-
-<header>
-<div class="brand"><span>Creator</span> RPM Calculator</div>
-<nav>
-<a href="#platforms">Platforms</a>
-<a href="#how-it-works">How It Works</a>
-<a href="#faq">FAQs</a>
-<a href="#calculator" class="nav-btn">Calculate Now</a>
-</nav>
-</header>
-
-<section class="hero">
-<div class="eyebrow">FREE CREATOR EARNINGS ESTIMATOR</div>
-<h1>Calculate Your <span class="gradient">Content Earnings</span></h1>
-<p>Discover how much you could earn from YouTube, TikTok, Facebook and websites. Select your audience country and content category to estimate your revenue.</p>
-<div class="hero-actions">
-<a href="#calculator" class="primary-btn">Calculate Your Earnings →</a>
-<a href="#platforms" class="secondary-btn">Explore Platforms</a>
-</div>
-<div class="trust">Free to use · No registration · Instant estimates</div>
-</section>
-
-<section class="platform-section" id="platforms">
-<div class="section-heading">
-<h2>One Calculator, Four Platforms</h2>
-<p>Estimate your potential earnings across popular content platforms.</p>
-</div>
-<div class="platform-grid">
-<div class="platform-card">
-<div class="platform-icon">▶</div>
-<h3>YouTube</h3>
-<p>Estimate revenue from Shorts and long-form videos.</p>
-</div>
-<div class="platform-card">
-<div class="platform-icon">♪</div>
-<h3>TikTok</h3>
-<p>Estimate eligible Creator Rewards video revenue.</p>
-</div>
-<div class="platform-card">
-<div class="platform-icon">f</div>
-<h3>Facebook</h3>
-<p>Estimate revenue from Reels and long videos.</p>
-</div>
-<div class="platform-card">
-<div class="platform-icon">⌘</div>
-<h3>Website</h3>
-<p>Estimate revenue from monetized pageviews.</p>
-</div>
-</div>
-</section>
-
-<section class="calculator-section" id="calculator">
-<div class="calculator-heading">
-<h2>Creator Earnings Calculator</h2>
-<p>Select your platform, content format, country and category. Enter your monthly views.</p>
-</div>
-
-<div class="grid">
+<header class="top"><div class="brand"><div class="mark">R</div> Creator RPM Calculator</div><div class="tag">FREE ESTIMATOR</div></header>
+<section class="hero"><div class="eyebrow">Creator revenue estimator</div><h1>Estimate your content earnings</h1><p>Choose a platform, audience country and content category. Enter your views to get an instant estimated revenue range.</p></section>
+<main class="grid">
 <section class="card">
-<h2>Calculate Your Earnings</h2>
-
-<div class="platforms">
-<button class="active" data-platform="YouTube">▶ YouTube</button>
-<button data-platform="TikTok">♪ TikTok</button>
-<button data-platform="Facebook">f Facebook</button>
-<button data-platform="Website">⌘ Website</button>
+<h2>Calculate your earnings</h2>
+<div class="platforms" id="platforms">
+<button class="platform active" data-platform="YouTube"><span>▶</span>YouTube</button>
+<button class="platform" data-platform="TikTok"><span>♪</span>TikTok</button>
+<button class="platform" data-platform="Facebook"><span>f</span>Facebook</button>
+<button class="platform" data-platform="Website"><span>⌘</span>Website</button>
 </div>
-
-<label id="formatLabel" for="contentFormat">Content Format</label>
-<select id="contentFormat"></select>
-
-<label for="country">Audience Country</label>
-<select id="country"></select>
-
-<label for="category">Content Category</label>
-<select id="category">
-<option>Entertainment</option>
-<option>Finance</option>
-<option>Technology</option>
-<option>Education</option>
-<option>Gaming</option>
-<option>Health</option>
-<option>Business</option>
-<option>News</option>
-<option>Movies</option>
-<option>Food</option>
-<option>Travel</option>
-<option>Lifestyle</option>
-<option>Sports</option>
-<option>Beauty</option>
-<option>Parenting</option>
-<option>Automotive</option>
+<label for="country">Audience country</label><select id="country"></select>
+<label for="category">Content category</label><select id="category">
+<option>Entertainment</option><option>Finance</option><option>Technology</option><option>Education</option><option>Gaming</option><option>Health</option><option>Business</option><option>News</option><option>Movies</option><option>Food</option><option>Travel</option><option>Lifestyle</option><option>Sports</option><option>Beauty</option><option>Parenting</option><option>Automotive</option>
 </select>
-
-<label for="views">Monthly Views / Pageviews</label>
-<input id="views" type="number" min="0" value="1000000">
-
-<p class="muted" id="hint">Enter monetized YouTube Shorts views.</p>
-<p class="muted">RPM is selected automatically. You do not need to enter it.</p>
+<label for="views">Monthly views / pageviews</label><input id="views" type="number" min="0" step="1000" value="1000000" inputmode="numeric">
+<div class="hint" id="viewHint">Enter monetized video views. Shorts and long-form RPM can differ significantly.</div>
+<div class="info">The calculator selects an illustrative RPM benchmark automatically. You do not need to enter an RPM.</div>
 </section>
-
-<section class="card">
-<h2>Estimated Earnings</h2>
-<p class="muted">Estimated Monthly Revenue</p>
-<div class="amount" id="monthly">$200.00</div>
-<p class="muted" id="context"></p>
-
+<aside class="card result">
+<div class="result-top"><h2 style="margin:0">Estimated earnings</h2><span class="pill">LIVE ESTIMATE</span></div>
+<div class="sub">Estimated monthly revenue</div><div class="amount" id="monthly">$2,000.00</div>
+<div class="sub" id="context">YouTube · United States · Entertainment</div>
 <div class="stats">
-<div class="stat">
-<small>Estimated RPM</small>
-<strong id="rpm">$0.20</strong>
+<div class="stat"><small>Estimated RPM</small><strong id="rpm">$2.00</strong></div>
+<div class="stat"><small>Estimated yearly</small><strong id="yearly">$24,000</strong></div>
+<div class="stat"><small>Views entered</small><strong id="viewCount">1,000,000</strong></div>
+<div class="stat"><small>Revenue per 100K views</small><strong id="per100k">$200</strong></div>
 </div>
-<div class="stat">
-<small>Estimated Yearly</small>
-<strong id="yearly">$2,400.00</strong>
+<div class="bar"><i id="bar"></i></div>
+<div class="disclaimer">Estimates only, not guaranteed earnings or official platform rates. Actual RPM varies with monetization eligibility, ad fill, viewer location, watch time, format, season and platform rules. TikTok rewards apply only to eligible videos and qualified views. Website estimates assume monetized pageviews, not raw visits.</div>
+</aside>
+</main>
+<div class="footer">Creator RPM Calculator · Independent estimation tool · USD</div>
 </div>
-<div class="stat">
-<small>Views Entered</small>
-<strong id="viewCount">1,000,000</strong>
-</div>
-<div class="stat">
-<small>Revenue Per 100K Views</small>
-<strong id="per100k">$20.00</strong>
-</div>
-</div>
-
-<div class="disclaimer">
-These are illustrative estimates, not official or guaranteed platform rates. Actual RPM depends on audience, monetization eligibility, content format, advertiser demand and other factors. YouTube Shorts and long-form videos can have very different RPMs. Facebook Reels and long videos can also have different earnings. TikTok estimates apply only to qualified views in eligible programs. Website estimates use monetized pageviews. Format multipliers are sample assumptions, not verified platform averages.
-</div>
-</section>
-</div>
-</section>
-
-<section class="info-section" id="how-it-works">
-<div class="section-heading">
-<h2>How It Works</h2>
-<p>Get an estimated earnings result in three simple steps.</p>
-</div>
-<div class="info-grid">
-<div class="info-card">
-<div class="number">STEP 01</div>
-<h3>Choose Your Platform</h3>
-<p>Select YouTube, TikTok, Facebook or Website to calculate estimated earnings.</p>
-</div>
-<div class="info-card">
-<div class="number">STEP 02</div>
-<h3>Select Your Audience</h3>
-<p>Choose your audience country, content category and available video format.</p>
-</div>
-<div class="info-card">
-<div class="number">STEP 03</div>
-<h3>Enter Your Views</h3>
-<p>Enter your monthly views or pageviews. Your estimated revenue appears instantly.</p>
-</div>
-</div>
-</section>
-
-<section class="info-section">
-<div class="section-heading">
-<h2>Why Use Our RPM Calculator?</h2>
-<p>A simple way to explore potential creator revenue.</p>
-</div>
-<div class="info-grid">
-<div class="info-card">
-<div class="platform-icon">🌍</div>
-<h3>Country-Based Estimates</h3>
-<p>Explore how audience location can affect estimated advertising revenue.</p>
-</div>
-<div class="info-card">
-<div class="platform-icon">📊</div>
-<h3>Category-Based RPM</h3>
-<p>Compare illustrative RPM estimates across different content categories and formats.</p>
-</div>
-<div class="info-card">
-<div class="platform-icon">⚡</div>
-<h3>Instant Calculation</h3>
-<p>Change your inputs and see updated monthly and yearly estimates instantly.</p>
-</div>
-</div>
-</section>
-
-<section class="faq-section" id="faq">
-<div class="section-heading">
-<h2>Frequently Asked Questions</h2>
-<p>Learn more about RPM and estimated creator earnings.</p>
-</div>
-
-<div class="faq-list">
-<details>
-<summary>What is RPM?</summary>
-<p>RPM means Revenue Per Mille. It represents estimated revenue earned per 1,000 views or pageviews, depending on the platform and measurement method.</p>
-</details>
-
-<details>
-<summary>How does this calculator estimate earnings?</summary>
-<p>It uses illustrative RPM assumptions based on the selected platform, audience country, content category and format. It multiplies your views by the estimated RPM and divides by 1,000.</p>
-</details>
-
-<details>
-<summary>Are these official platform RPM rates?</summary>
-<p>No. These are illustrative estimates, not official or guaranteed rates. Your actual earnings may be different.</p>
-</details>
-
-<details>
-<summary>Why does audience country matter?</summary>
-<p>Advertising demand and advertiser spending vary across countries. This can affect the revenue creators receive from monetized content.</p>
-</details>
-
-<details>
-<summary>What is the difference between YouTube Shorts and Long Videos?</summary>
-<p>They use different monetization systems and can have very different RPMs. Select the format to see a separate illustrative estimate.</p>
-</details>
-
-<details>
-<summary>What is the difference between Facebook Reels and Long Videos?</summary>
-<p>Facebook monetization and earnings can vary by content format and eligibility. This calculator provides separate illustrative estimates for Reels and long videos.</p>
-</details>
-
-<details>
-<summary>Does TikTok calculate all views as qualified views?</summary>
-<p>No. TikTok Creator Rewards eligibility rules apply. The estimate is intended for qualified views on eligible videos, not every video view.</p>
-</details>
-
-<details>
-<summary>Can I use this calculator for website earnings?</summary>
-<p>Yes. Select Website and enter your monthly monetized pageviews to get an illustrative revenue estimate.</p>
-</details>
-</div>
-</section>
-
-<section class="cta">
-<h2>Ready to Estimate Your Earnings?</h2>
-<p>Choose your platform and discover your estimated creator revenue.</p>
-<a href="#calculator" class="primary-btn">Use Free Calculator →</a>
-</section>
-
-<footer>
-<div class="footer-inner">
-<div>© 2026 Creator RPM Calculator. Independent estimation tool.</div>
-<div>Estimates are illustrative and shown in USD.</div>
-</div>
-</footer>
-
-</div>
-
 <script>
-const countryCodes = `AF,AL,DZ,AS,AD,AO,AI,AQ,AG,AR,AM,AW,AU,AT,AZ,BS,BH,BD,BB,BY,BE,BZ,BJ,BM,BT,BO,BQ,BA,BW,BV,BR,IO,BN,BG,BF,BI,CV,KH,CM,CA,KY,CF,TD,CL,CN,CX,CC,CO,KM,CG,CD,CK,CR,HR,CU,CW,CY,CZ,CI,DK,DJ,DM,DO,EC,EG,SV,GQ,ER,EE,SZ,ET,FK,FO,FJ,FI,FR,GF,PF,TF,GA,GM,GE,DE,GH,GI,GR,GL,GD,GP,GU,GT,GG,GN,GW,GY,HT,HM,VA,HN,HK,HU,IS,IN,ID,IR,IQ,IE,IM,IL,IT,JM,JP,JE,JO,KZ,KE,KI,KP,KR,KW,KG,LA,LV,LB,LS,LR,LY,LI,LT,LU,MO,MG,MW,MY,MV,ML,MT,MH,MQ,MR,MU,YT,MX,FM,MD,MC,MN,ME,MS,MA,MZ,MM,NA,NR,NP,NL,NC,NZ,NI,NE,NG,NU,NF,MK,MP,NO,OM,PK,PW,PS,PA,PG,PY,PE,PH,PN,PL,PT,PR,QA,RO,RU,RW,RE,BL,SH,KN,LC,MF,PM,VC,WS,SM,ST,SA,SN,RS,SC,SL,SG,SX,SK,SI,SB,SO,ZA,GS,SS,ES,LK,SD,SR,SJ,SE,CH,SY,TW,TJ,TZ,TH,TL,TG,TK,TO,TT,TN,TM,TC,TV,TR,UG,UA,AE,GB,US,UM,UY,UZ,VU,VE,VN,VG,VI,WF,EH,YE,ZM,ZW,AX`.split(",");
-
-const displayNames = new Intl.DisplayNames(["en"],{type:"region"});
-const country = document.getElementById("country");
-
-countryCodes.forEach(code=>{
- const option=document.createElement("option");
- option.value=code;
- option.textContent=displayNames.of(code)||code;
- country.appendChild(option);
-});
-country.value="US";
-
-let platform="YouTube";
-
-const tier1=new Set(["US","CA","GB","AU","NZ","CH","NO","DK","SE","IS","IE","DE","NL","BE","AT","LU","FI","SG","HK"]);
-const tier2=new Set(["FR","IT","ES","PT","JP","KR","TW","AE","QA","KW","SA","IL","CZ","PL","GR","CY","EE","SI","SK"]);
-const tier3=new Set(["BR","MX","AR","CL","CO","MY","TH","TR","RO","HU","HR","BG","ZA","RU","CN"]);
-
-function countryFactor(code){
- if(tier1.has(code)) return 1;
- if(tier2.has(code)) return 0.58;
- if(tier3.has(code)) return 0.30;
- return 0.13;
-}
-
-/* Base illustrative RPM assumptions */
-const rates={
- YouTube:{
-  Entertainment:2,Finance:12,Technology:5.5,Education:4.5,Gaming:2.2,Health:5.5,Business:8,News:2.5,Movies:1.8,Food:3.2,Travel:4.5,Lifestyle:3,Sports:2.8,Beauty:3.2,Parenting:3.5,Automotive:5
- },
- TikTok:{
-  Entertainment:.45,Finance:.75,Technology:.60,Education:.55,Gaming:.35,Health:.50,Business:.65,News:.25,Movies:.25,Food:.35,Travel:.45,Lifestyle:.35,Sports:.30,Beauty:.40,Parenting:.35,Automotive:.45
- },
- Facebook:{
-  Entertainment:1.2,Finance:4.5,Technology:2.8,Education:2.4,Gaming:1,Health:2.5,Business:3.8,News:1.1,Movies:.9,Food:1.8,Travel:2.2,Lifestyle:1.6,Sports:1.3,Beauty:1.8,Parenting:1.7,Automotive:2.5
- },
- Website:{
-  Entertainment:4,Finance:22,Technology:12,Education:8,Gaming:5,Health:12,Business:18,News:5,Movies:3,Food:7,Travel:10,Lifestyle:6,Sports:6,Beauty:7,Parenting:6,Automotive:11
- }
+const COUNTRIES = [{"code": "AF", "name": "Afghanistan"}, {"code": "AL", "name": "Albania"}, {"code": "DZ", "name": "Algeria"}, {"code": "AS", "name": "American Samoa"}, {"code": "AD", "name": "Andorra"}, {"code": "AO", "name": "Angola"}, {"code": "AI", "name": "Anguilla"}, {"code": "AQ", "name": "Antarctica"}, {"code": "AG", "name": "Antigua and Barbuda"}, {"code": "AR", "name": "Argentina"}, {"code": "AM", "name": "Armenia"}, {"code": "AW", "name": "Aruba"}, {"code": "AU", "name": "Australia"}, {"code": "AT", "name": "Austria"}, {"code": "AZ", "name": "Azerbaijan"}, {"code": "BS", "name": "Bahamas"}, {"code": "BH", "name": "Bahrain"}, {"code": "BD", "name": "Bangladesh"}, {"code": "BB", "name": "Barbados"}, {"code": "BY", "name": "Belarus"}, {"code": "BE", "name": "Belgium"}, {"code": "BZ", "name": "Belize"}, {"code": "BJ", "name": "Benin"}, {"code": "BM", "name": "Bermuda"}, {"code": "BT", "name": "Bhutan"}, {"code": "BO", "name": "Bolivia, Plurinational State of"}, {"code": "BQ", "name": "Bonaire, Sint Eustatius and Saba"}, {"code": "BA", "name": "Bosnia and Herzegovina"}, {"code": "BW", "name": "Botswana"}, {"code": "BV", "name": "Bouvet Island"}, {"code": "BR", "name": "Brazil"}, {"code": "IO", "name": "British Indian Ocean Territory"}, {"code": "BN", "name": "Brunei Darussalam"}, {"code": "BG", "name": "Bulgaria"}, {"code": "BF", "name": "Burkina Faso"}, {"code": "BI", "name": "Burundi"}, {"code": "CV", "name": "Cabo Verde"}, {"code": "KH", "name": "Cambodia"}, {"code": "CM", "name": "Cameroon"}, {"code": "CA", "name": "Canada"}, {"code": "KY", "name": "Cayman Islands"}, {"code": "CF", "name": "Central African Republic"}, {"code": "TD", "name": "Chad"}, {"code": "CL", "name": "Chile"}, {"code": "CN", "name": "China"}, {"code": "CX", "name": "Christmas Island"}, {"code": "CC", "name": "Cocos (Keeling) Islands"}, {"code": "CO", "name": "Colombia"}, {"code": "KM", "name": "Comoros"}, {"code": "CG", "name": "Congo"}, {"code": "CD", "name": "Congo, The Democratic Republic of the"}, {"code": "CK", "name": "Cook Islands"}, {"code": "CR", "name": "Costa Rica"}, {"code": "HR", "name": "Croatia"}, {"code": "CU", "name": "Cuba"}, {"code": "CW", "name": "Curaçao"}, {"code": "CY", "name": "Cyprus"}, {"code": "CZ", "name": "Czechia"}, {"code": "CI", "name": "Côte d'Ivoire"}, {"code": "DK", "name": "Denmark"}, {"code": "DJ", "name": "Djibouti"}, {"code": "DM", "name": "Dominica"}, {"code": "DO", "name": "Dominican Republic"}, {"code": "EC", "name": "Ecuador"}, {"code": "EG", "name": "Egypt"}, {"code": "SV", "name": "El Salvador"}, {"code": "GQ", "name": "Equatorial Guinea"}, {"code": "ER", "name": "Eritrea"}, {"code": "EE", "name": "Estonia"}, {"code": "SZ", "name": "Eswatini"}, {"code": "ET", "name": "Ethiopia"}, {"code": "FK", "name": "Falkland Islands (Malvinas)"}, {"code": "FO", "name": "Faroe Islands"}, {"code": "FJ", "name": "Fiji"}, {"code": "FI", "name": "Finland"}, {"code": "FR", "name": "France"}, {"code": "GF", "name": "French Guiana"}, {"code": "PF", "name": "French Polynesia"}, {"code": "TF", "name": "French Southern Territories"}, {"code": "GA", "name": "Gabon"}, {"code": "GM", "name": "Gambia"}, {"code": "GE", "name": "Georgia"}, {"code": "DE", "name": "Germany"}, {"code": "GH", "name": "Ghana"}, {"code": "GI", "name": "Gibraltar"}, {"code": "GR", "name": "Greece"}, {"code": "GL", "name": "Greenland"}, {"code": "GD", "name": "Grenada"}, {"code": "GP", "name": "Guadeloupe"}, {"code": "GU", "name": "Guam"}, {"code": "GT", "name": "Guatemala"}, {"code": "GG", "name": "Guernsey"}, {"code": "GN", "name": "Guinea"}, {"code": "GW", "name": "Guinea-Bissau"}, {"code": "GY", "name": "Guyana"}, {"code": "HT", "name": "Haiti"}, {"code": "HM", "name": "Heard Island and McDonald Islands"}, {"code": "VA", "name": "Holy See (Vatican City State)"}, {"code": "HN", "name": "Honduras"}, {"code": "HK", "name": "Hong Kong"}, {"code": "HU", "name": "Hungary"}, {"code": "IS", "name": "Iceland"}, {"code": "IN", "name": "India"}, {"code": "ID", "name": "Indonesia"}, {"code": "IR", "name": "Iran, Islamic Republic of"}, {"code": "IQ", "name": "Iraq"}, {"code": "IE", "name": "Ireland"}, {"code": "IM", "name": "Isle of Man"}, {"code": "IL", "name": "Israel"}, {"code": "IT", "name": "Italy"}, {"code": "JM", "name": "Jamaica"}, {"code": "JP", "name": "Japan"}, {"code": "JE", "name": "Jersey"}, {"code": "JO", "name": "Jordan"}, {"code": "KZ", "name": "Kazakhstan"}, {"code": "KE", "name": "Kenya"}, {"code": "KI", "name": "Kiribati"}, {"code": "KP", "name": "Korea, Democratic People's Republic of"}, {"code": "KR", "name": "Korea, Republic of"}, {"code": "KW", "name": "Kuwait"}, {"code": "KG", "name": "Kyrgyzstan"}, {"code": "LA", "name": "Lao People's Democratic Republic"}, {"code": "LV", "name": "Latvia"}, {"code": "LB", "name": "Lebanon"}, {"code": "LS", "name": "Lesotho"}, {"code": "LR", "name": "Liberia"}, {"code": "LY", "name": "Libya"}, {"code": "LI", "name": "Liechtenstein"}, {"code": "LT", "name": "Lithuania"}, {"code": "LU", "name": "Luxembourg"}, {"code": "MO", "name": "Macao"}, {"code": "MG", "name": "Madagascar"}, {"code": "MW", "name": "Malawi"}, {"code": "MY", "name": "Malaysia"}, {"code": "MV", "name": "Maldives"}, {"code": "ML", "name": "Mali"}, {"code": "MT", "name": "Malta"}, {"code": "MH", "name": "Marshall Islands"}, {"code": "MQ", "name": "Martinique"}, {"code": "MR", "name": "Mauritania"}, {"code": "MU", "name": "Mauritius"}, {"code": "YT", "name": "Mayotte"}, {"code": "MX", "name": "Mexico"}, {"code": "FM", "name": "Micronesia, Federated States of"}, {"code": "MD", "name": "Moldova, Republic of"}, {"code": "MC", "name": "Monaco"}, {"code": "MN", "name": "Mongolia"}, {"code": "ME", "name": "Montenegro"}, {"code": "MS", "name": "Montserrat"}, {"code": "MA", "name": "Morocco"}, {"code": "MZ", "name": "Mozambique"}, {"code": "MM", "name": "Myanmar"}, {"code": "NA", "name": "Namibia"}, {"code": "NR", "name": "Nauru"}, {"code": "NP", "name": "Nepal"}, {"code": "NL", "name": "Netherlands"}, {"code": "NC", "name": "New Caledonia"}, {"code": "NZ", "name": "New Zealand"}, {"code": "NI", "name": "Nicaragua"}, {"code": "NE", "name": "Niger"}, {"code": "NG", "name": "Nigeria"}, {"code": "NU", "name": "Niue"}, {"code": "NF", "name": "Norfolk Island"}, {"code": "MK", "name": "North Macedonia"}, {"code": "MP", "name": "Northern Mariana Islands"}, {"code": "NO", "name": "Norway"}, {"code": "OM", "name": "Oman"}, {"code": "PK", "name": "Pakistan"}, {"code": "PW", "name": "Palau"}, {"code": "PS", "name": "Palestine, State of"}, {"code": "PA", "name": "Panama"}, {"code": "PG", "name": "Papua New Guinea"}, {"code": "PY", "name": "Paraguay"}, {"code": "PE", "name": "Peru"}, {"code": "PH", "name": "Philippines"}, {"code": "PN", "name": "Pitcairn"}, {"code": "PL", "name": "Poland"}, {"code": "PT", "name": "Portugal"}, {"code": "PR", "name": "Puerto Rico"}, {"code": "QA", "name": "Qatar"}, {"code": "RO", "name": "Romania"}, {"code": "RU", "name": "Russian Federation"}, {"code": "RW", "name": "Rwanda"}, {"code": "RE", "name": "Réunion"}, {"code": "BL", "name": "Saint Barthélemy"}, {"code": "SH", "name": "Saint Helena, Ascension and Tristan da Cunha"}, {"code": "KN", "name": "Saint Kitts and Nevis"}, {"code": "LC", "name": "Saint Lucia"}, {"code": "MF", "name": "Saint Martin (French part)"}, {"code": "PM", "name": "Saint Pierre and Miquelon"}, {"code": "VC", "name": "Saint Vincent and the Grenadines"}, {"code": "WS", "name": "Samoa"}, {"code": "SM", "name": "San Marino"}, {"code": "ST", "name": "Sao Tome and Principe"}, {"code": "SA", "name": "Saudi Arabia"}, {"code": "SN", "name": "Senegal"}, {"code": "RS", "name": "Serbia"}, {"code": "SC", "name": "Seychelles"}, {"code": "SL", "name": "Sierra Leone"}, {"code": "SG", "name": "Singapore"}, {"code": "SX", "name": "Sint Maarten (Dutch part)"}, {"code": "SK", "name": "Slovakia"}, {"code": "SI", "name": "Slovenia"}, {"code": "SB", "name": "Solomon Islands"}, {"code": "SO", "name": "Somalia"}, {"code": "ZA", "name": "South Africa"}, {"code": "GS", "name": "South Georgia and the South Sandwich Islands"}, {"code": "SS", "name": "South Sudan"}, {"code": "ES", "name": "Spain"}, {"code": "LK", "name": "Sri Lanka"}, {"code": "SD", "name": "Sudan"}, {"code": "SR", "name": "Suriname"}, {"code": "SJ", "name": "Svalbard and Jan Mayen"}, {"code": "SE", "name": "Sweden"}, {"code": "CH", "name": "Switzerland"}, {"code": "SY", "name": "Syrian Arab Republic"}, {"code": "TW", "name": "Taiwan, Province of China"}, {"code": "TJ", "name": "Tajikistan"}, {"code": "TZ", "name": "Tanzania, United Republic of"}, {"code": "TH", "name": "Thailand"}, {"code": "TL", "name": "Timor-Leste"}, {"code": "TG", "name": "Togo"}, {"code": "TK", "name": "Tokelau"}, {"code": "TO", "name": "Tonga"}, {"code": "TT", "name": "Trinidad and Tobago"}, {"code": "TN", "name": "Tunisia"}, {"code": "TM", "name": "Turkmenistan"}, {"code": "TC", "name": "Turks and Caicos Islands"}, {"code": "TV", "name": "Tuvalu"}, {"code": "TR", "name": "Türkiye"}, {"code": "UG", "name": "Uganda"}, {"code": "UA", "name": "Ukraine"}, {"code": "AE", "name": "United Arab Emirates"}, {"code": "GB", "name": "United Kingdom"}, {"code": "US", "name": "United States"}, {"code": "UM", "name": "United States Minor Outlying Islands"}, {"code": "UY", "name": "Uruguay"}, {"code": "UZ", "name": "Uzbekistan"}, {"code": "VU", "name": "Vanuatu"}, {"code": "VE", "name": "Venezuela, Bolivarian Republic of"}, {"code": "VN", "name": "Viet Nam"}, {"code": "VG", "name": "Virgin Islands, British"}, {"code": "VI", "name": "Virgin Islands, U.S."}, {"code": "WF", "name": "Wallis and Futuna"}, {"code": "EH", "name": "Western Sahara"}, {"code": "YE", "name": "Yemen"}, {"code": "ZM", "name": "Zambia"}, {"code": "ZW", "name": "Zimbabwe"}, {"code": "AX", "name": "Åland Islands"}];
+const countrySelect=document.getElementById('country');
+COUNTRIES.forEach(c=>{const o=document.createElement('option');o.value=c.code;o.textContent=c.name;countrySelect.appendChild(o)});
+const preferred=COUNTRIES.find(c=>c.code==='US'); if(preferred) countrySelect.value='US';
+const categories=[...document.querySelectorAll('#category option')].map(x=>x.value);
+let platform='YouTube';
+/* Relative market multipliers are broad planning assumptions, not measured RPMs. */
+const tier1=new Set(['US','CA','GB','AU','NZ','CH','NO','DK','SE','IS','IE','DE','NL','BE','AT','LU','FI','SG','HK']);
+const tier2=new Set(['FR','IT','ES','PT','JP','KR','TW','AE','QA','KW','SA','IL','CZ','PL','GR','CY','EE','SI','SK']);
+const tier3=new Set(['BR','MX','AR','CL','CO','MY','TH','TR','RO','HU','HR','BG','ZA','RU','CN']);
+function countryFactor(code){return tier1.has(code)?1:(tier2.has(code)?.58:(tier3.has(code)?.30:.13))}
+const base={
+ YouTube:{Entertainment:2.0,Finance:12,Technology:5.5,Education:4.5,Gaming:2.2,Health:5.5,Business:8,News:2.5,Movies:1.8,Food:3.2,Travel:4.5,Lifestyle:3.0,Sports:2.8,Beauty:3.2,Parenting:3.5,Automotive:5.0},
+ TikTok:{Entertainment:.45,Finance:.75,Technology:.60,Education:.55,Gaming:.35,Health:.50,Business:.65,News:.25,Movies:.25,Food:.35,Travel:.45,Lifestyle:.35,Sports:.30,Beauty:.40,Parenting:.35,Automotive:.45},
+ Facebook:{Entertainment:1.2,Finance:4.5,Technology:2.8,Education:2.4,Gaming:1.0,Health:2.5,Business:3.8,News:1.1,Movies:.9,Food:1.8,Travel:2.2,Lifestyle:1.6,Sports:1.3,Beauty:1.8,Parenting:1.7,Automotive:2.5},
+ Website:{Entertainment:4,Finance:22,Technology:12,Education:8,Gaming:5,Health:12,Business:18,News:5,Movies:3,Food:7,Travel:10,Lifestyle:6,Sports:6,Beauty:7,Parenting:6,Automotive:11}
 };
-
-/*
-These are sample format multipliers, not official platform rates.
-They can be adjusted when better RPM data becomes available.
-*/
-const formatFactors={
- YouTube:{
-  "Shorts":0.10,
-  "Long Videos":1
- },
- Facebook:{
-  "Reels":0.25,
-  "Long Videos":1
- },
- TikTok:{
-  "Videos":1
- },
- Website:{
-  "Pageviews":1
- }
-};
-
-function setFormats(selectedPlatform){
- const formatSelect=document.getElementById("contentFormat");
- const formatLabel=document.getElementById("formatLabel");
-
- const formats={
-  YouTube:["Shorts","Long Videos"],
-  Facebook:["Reels","Long Videos"],
-  TikTok:["Videos"],
-  Website:["Pageviews"]
- };
-
- formatSelect.innerHTML="";
-
- formats[selectedPlatform].forEach(format=>{
-  const option=document.createElement("option");
-  option.value=format;
-  option.textContent=format;
-  formatSelect.appendChild(option);
- });
-
- const showFormat=selectedPlatform==="YouTube" || selectedPlatform==="Facebook";
-
- formatLabel.style.display=showFormat?"block":"none";
- formatSelect.style.display=showFormat?"block":"none";
-}
-
-function money(value){
- return "$"+value.toLocaleString("en-US",{
-  maximumFractionDigits:2,
-  minimumFractionDigits:2
- });
-}
-
+function money(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:2})}
 function update(){
- const code=country.value;
- const category=document.getElementById("category").value;
- const views=Math.max(0,Number(document.getElementById("views").value)||0);
- const format=document.getElementById("contentFormat").value;
-
- const formatFactor=formatFactors[platform][format];
- const rpm=rates[platform][category]*countryFactor(code)*formatFactor;
+ const code=countrySelect.value, cat=document.getElementById('category').value;
+ const views=Math.max(0,Number(document.getElementById('views').value)||0);
+ const rpm=base[platform][cat]*countryFactor(code);
  const monthly=views/1000*rpm;
-
- document.getElementById("monthly").textContent=money(monthly);
- document.getElementById("rpm").textContent=money(rpm);
- document.getElementById("yearly").textContent=money(monthly*12);
- document.getElementById("viewCount").textContent=views.toLocaleString("en-US");
- document.getElementById("per100k").textContent=money(rpm*100);
-
- document.getElementById("context").textContent=
-  platform+" · "+format+" · "+displayNames.of(code)+" · "+category;
-
- let hint="";
-
- if(platform==="Website"){
-  hint="Enter monthly monetized pageviews.";
- }else if(platform==="TikTok"){
-  hint="Enter qualified views on eligible Creator Rewards videos.";
- }else if(format==="Shorts"){
-  hint="Enter monetized YouTube Shorts views.";
- }else if(format==="Reels"){
-  hint="Enter monetized Facebook Reels views.";
- }else{
-  hint="Enter monetized long-form video views.";
- }
-
- document.getElementById("hint").textContent=hint;
+ document.getElementById('monthly').textContent=money(monthly);
+ document.getElementById('rpm').textContent=money(rpm);
+ document.getElementById('yearly').textContent=money(monthly*12);
+ document.getElementById('viewCount').textContent=views.toLocaleString('en-US');
+ document.getElementById('per100k').textContent=money(rpm*100);
+ document.getElementById('context').textContent=platform+' · '+countrySelect.options[countrySelect.selectedIndex].text+' · '+cat;
+ document.getElementById('bar').style.width=Math.max(3,Math.min(100,rpm/22*100))+'%';
+ document.getElementById('viewHint').textContent=platform==='Website'?'Enter monthly monetized pageviews. Page RPM is based on pageviews, not unique visitors.':platform==='TikTok'?'Enter qualified views on eligible Creator Rewards videos. Not every view qualifies.':'Enter monetized views. Shorts, long-form and video formats can have very different RPMs.';
 }
-
-document.querySelectorAll("[data-platform]").forEach(button=>{
- button.addEventListener("click",()=>{
-  platform=button.dataset.platform;
-
-  document.querySelectorAll("[data-platform]").forEach(b=>{
-   b.classList.remove("active");
-  });
-
-  button.classList.add("active");
-
-  setFormats(platform);
-  update();
- });
-});
-
-country.addEventListener("change",update);
-document.getElementById("category").addEventListener("change",update);
-document.getElementById("views").addEventListener("input",update);
-document.getElementById("contentFormat").addEventListener("change",update);
-
-setFormats(platform);
-update();
+document.querySelectorAll('.platform').forEach(b=>b.addEventListener('click',()=>{platform=b.dataset.platform;document.querySelectorAll('.platform').forEach(x=>x.classList.toggle('active',x===b));update()}));
+countrySelect.addEventListener('change',update);document.getElementById('category').addEventListener('change',update);document.getElementById('views').addEventListener('input',update);update();
 </script>
-
-</body>
-</html>
+</body></html>
