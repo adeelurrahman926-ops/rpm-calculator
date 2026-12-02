@@ -1,89 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Free Creator RPM and earnings calculator for YouTube, TikTok, Facebook and websites.">
-<title>Creator RPM Calculator</title>
+<meta name="description" content="Free Creator RPM Calculator. Estimate YouTube, TikTok, Facebook and website earnings by country and content category.">
+<meta name="theme-color" content="#080b18">
+<title>Creator RPM Calculator | Estimate Your Earnings</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f4f7ff;font-family:Arial,sans-serif}
-.wrap{max-width:1050px;margin:auto;padding:25px 16px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
-.brand{font-size:20px;font-weight:bold}
-.tag{font-size:12px;color:#9eabc4;border:1px solid #263550;padding:8px 12px;border-radius:20px}
-.hero{text-align:center;margin-bottom:30px}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:12px 0}
-.hero p{color:#9eabc4}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080b18;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1150px;margin:auto;padding:0 20px}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202945}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:#9a7bff}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:13px;color:#aab5ce}
+nav a:hover{color:white}
+.nav-btn{background:#7655ed;color:white;padding:10px 17px;border-radius:9px;font-weight:bold}
+.hero{position:relative;text-align:center;padding:85px 10px 65px;overflow:hidden}
+.hero:before{content:"";position:absolute;width:450px;height:300px;background:#6038d7;filter:blur(150px);opacity:.22;top:-120px;left:50%;transform:translateX(-50%);pointer-events:none}
+.eyebrow{display:inline-block;padding:7px 14px;border:1px solid #42346d;background:#21183c;color:#c3b2ff;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(36px,6vw,65px);line-height:1.12;letter-spacing:-2px;max-width:850px;margin:23px auto 18px}
+.gradient{background:linear-gradient(90deg,#9c82ff,#54c9f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:650px;margin:0 auto;color:#a6b1ca;font-size:16px}
+.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}
+.primary-btn,.secondary-btn{display:inline-block;padding:14px 23px;border-radius:10px;font-weight:bold;font-size:14px}
+.primary-btn{background:linear-gradient(110deg,#7855ed,#4d85ed);color:white;box-shadow:0 8px 30px #6544d344}
+.secondary-btn{border:1px solid #35415f;color:#dce3f5}
+.trust{margin-top:25px;color:#8491ad;font-size:12px}
+.platform-section{padding:35px 0 65px}
+.section-heading{text-align:center;margin-bottom:28px}
+.section-heading h2{font-size:29px;letter-spacing:-.7px;margin:0 0 8px}
+.section-heading p{color:#929fba;font-size:14px;margin:0}
+.platform-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.platform-card{background:linear-gradient(145deg,#151d35,#101629);border:1px solid #273451;border-radius:16px;padding:22px 17px;transition:.2s}
+.platform-card:hover{transform:translateY(-4px);border-color:#8266ed}
+.platform-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#25204a;font-size:22px;margin-bottom:14px}
+.platform-card h3{margin:0 0 5px;font-size:17px}
+.platform-card p{margin:0;color:#929fba;font-size:12px}
+.calculator-section{padding:40px 0 75px;scroll-margin-top:20px}
+.calculator-heading{text-align:center;margin-bottom:28px}
+.calculator-heading h2{font-size:32px;margin:0 0 7px}
+.calculator-heading p{color:#9aa7c1;margin:0;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.card{background:#151f35;border:1px solid #263550;border-radius:18px;padding:22px}
-h2{font-size:19px}
-.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-button{padding:13px;border-radius:10px;border:1px solid #354565;background:#0e1729;color:white;font-size:15px;cursor:pointer}
-button.active{background:#344477;border-color:#8b9cff}
-label{display:block;margin:17px 0 7px;font-size:13px;color:#c8d2e6}
-select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #354565;background:#0b1426;color:white;font-size:15px}
-.amount{font-size:40px;color:#56d6a0;font-weight:bold;margin:10px 0}
-.muted{color:#9eabc4;font-size:13px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.stat{background:#0d1729;padding:14px;border-radius:12px;border:1px solid #263550}
-.stat small{color:#9eabc4}
-.stat strong{display:block;font-size:19px;margin-top:7px}
-.disclaimer{border-top:1px solid #263550;margin-top:20px;padding-top:15px;font-size:11px;color:#9eabc4;line-height:1.6}
-footer{text-align:center;color:#71809b;font-size:12px;margin:30px 0}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:17px}}
+.card{background:linear-gradient(145deg,#151e35,#101629);border:1px solid #293653;border-radius:19px;padding:25px}
+.card h2{font-size:19px;margin:0 0 20px}
+.platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{padding:13px;border-radius:10px;border:1px solid #354565;background:#0d1528;color:white;font-size:14px;cursor:pointer;transition:.2s}
+button:hover{border-color:#8c78ff}
+button.active{background:linear-gradient(110deg,#6549c8,#385fba);border-color:#a18aff}
+label{display:block;margin:18px 0 7px;font-size:13px;color:#c8d2e6}
+select,input{width:100%;padding:14px;border-radius:10px;border:1px solid #354565;background:#0b1426;color:white;font-size:14px;outline:none}
+select:focus,input:focus{border-color:#9278ff}
+.muted{color:#9eabc4;font-size:12px}
+.amount{font-size:clamp(32px,5vw,43px);color:#62e0ad;font-weight:bold;margin:7px 0;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+.stat{background:#0b1426;padding:15px;border-radius:12px;border:1px solid #263550}
+.stat small{color:#9eabc4;font-size:12px}
+.stat strong{display:block;font-size:19px;margin-top:6px;overflow-wrap:anywhere}
+.disclaimer{border-top:1px solid #263550;margin-top:20px;padding-top:15px;font-size:11px;color:#9eabc4;line-height:1.7}
+.info-section{padding:65px 0}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info-card{background:#121a2d;border:1px solid #273451;border-radius:15px;padding:23px}
+.info-card .number{font-size:13px;color:#a58aff;font-weight:bold}
+.info-card h3{font-size:17px;margin:10px 0 7px}
+.info-card p{font-size:13px;color:#9eabc4;margin:0}
+.faq-section{padding:55px 0 75px}
+.faq-list{max-width:800px;margin:auto}
+details{background:#121a2d;border:1px solid #293653;border-radius:12px;margin-bottom:11px;padding:17px 19px}
+summary{cursor:pointer;font-weight:bold;font-size:14px}
+details p{font-size:13px;color:#a6b1ca;margin:12px 0 0}
+.cta{margin:10px 0 70px;padding:40px 20px;text-align:center;background:linear-gradient(120deg,#211b45,#14294b);border:1px solid #41396c;border-radius:20px}
+.cta h2{font-size:27px;margin:0 0 8px}
+.cta p{color:#aab5ce;font-size:14px;margin:0 0 22px}
+footer{border-top:1px solid #202945;padding:28px 0;color:#8290ac;font-size:12px}
+.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer a{color:#aab5ce}
+@media(max-width:750px){
+ nav{gap:12px}nav a:not(.nav-btn){display:none}
+ .hero{padding:65px 5px 50px}
+ .platform-grid{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr}
+ .card{padding:19px}
+ .section-heading h2,.calculator-heading h2{font-size:25px}
+}
+@media(max-width:380px){
+ .wrap{padding:0 13px}
+ .platform-card{padding:16px 12px}
+ .hero h1{font-size:34px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <header>
-<div class="brand">Creator RPM Calculator</div>
-<div class="tag">FREE ESTIMATOR</div>
+<div class="brand"><span>Creator</span> RPM Calculator</div>
+<nav>
+<a href="#platforms">Platforms</a>
+<a href="#how-it-works">How It Works</a>
+<a href="#faq">FAQs</a>
+<a href="#calculator" class="nav-btn">Calculate Now</a>
+</nav>
 </header>
 
 <section class="hero">
-<h1>Estimate Your Content Earnings</h1>
-<p>Calculate estimated earnings by platform, country and content category.</p>
+<div class="eyebrow">FREE CREATOR EARNINGS ESTIMATOR</div>
+<h1>Calculate Your <span class="gradient">Content Earnings</span></h1>
+<p>Discover how much you could earn from YouTube, TikTok, Facebook and websites. Select your audience country and content category to estimate your revenue.</p>
+<div class="hero-actions">
+<a href="#calculator" class="primary-btn">Calculate Your Earnings →</a>
+<a href="#platforms" class="secondary-btn">Explore Platforms</a>
+</div>
+<div class="trust">Free to use · No registration · Instant estimates</div>
 </section>
 
+<section class="platform-section" id="platforms">
+<div class="section-heading">
+<h2>One Calculator, Four Platforms</h2>
+<p>Estimate your potential earnings across popular content platforms.</p>
+</div>
+<div class="platform-grid">
+<div class="platform-card">
+<div class="platform-icon">▶</div>
+<h3>YouTube</h3>
+<p>Estimate revenue from monetized video views.</p>
+</div>
+<div class="platform-card">
+<div class="platform-icon">♪</div>
+<h3>TikTok</h3>
+<p>Estimate eligible Creator Rewards video revenue.</p>
+</div>
+<div class="platform-card">
+<div class="platform-icon">f</div>
+<h3>Facebook</h3>
+<p>Explore estimated Facebook content earnings.</p>
+</div>
+<div class="platform-card">
+<div class="platform-icon">⌘</div>
+<h3>Website</h3>
+<p>Estimate revenue from monetized pageviews.</p>
+</div>
+</div>
+</section>
+
+<section class="calculator-section" id="calculator">
+<div class="calculator-heading">
+<h2>Creator Earnings Calculator</h2>
+<p>Select your platform, country and category. Enter your monthly views.</p>
+</div>
 <div class="grid">
 <section class="card">
 <h2>Calculate Your Earnings</h2>
-
 <div class="platforms">
 <button class="active" data-platform="YouTube">▶ YouTube</button>
 <button data-platform="TikTok">♪ TikTok</button>
 <button data-platform="Facebook">f Facebook</button>
 <button data-platform="Website">⌘ Website</button>
 </div>
-
 <label>Audience Country</label>
 <select id="country"></select>
-
 <label>Content Category</label>
 <select id="category">
-<option>Entertainment</option>
-<option>Finance</option>
-<option>Technology</option>
-<option>Education</option>
-<option>Gaming</option>
-<option>Health</option>
-<option>Business</option>
-<option>News</option>
-<option>Movies</option>
-<option>Food</option>
-<option>Travel</option>
-<option>Lifestyle</option>
-<option>Sports</option>
-<option>Beauty</option>
-<option>Parenting</option>
-<option>Automotive</option>
+<option>Entertainment</option><option>Finance</option><option>Technology</option><option>Education</option><option>Gaming</option><option>Health</option><option>Business</option><option>News</option><option>Movies</option><option>Food</option><option>Travel</option><option>Lifestyle</option><option>Sports</option><option>Beauty</option><option>Parenting</option><option>Automotive</option>
 </select>
-
 <label>Monthly Views / Pageviews</label>
 <input id="views" type="number" min="0" value="1000000">
-
 <p class="muted" id="hint">Enter monetized video views.</p>
 <p class="muted">RPM is selected automatically. You do not need to enter it.</p>
 </section>
@@ -93,33 +179,112 @@ footer{text-align:center;color:#71809b;font-size:12px;margin:30px 0}
 <p class="muted">Estimated Monthly Revenue</p>
 <div class="amount" id="monthly">$2,000.00</div>
 <p class="muted" id="context"></p>
-
 <div class="stats">
-<div class="stat">
-<small>Estimated RPM</small>
-<strong id="rpm">$2.00</strong>
+<div class="stat"><small>Estimated RPM</small><strong id="rpm">$2.00</strong></div>
+<div class="stat"><small>Estimated Yearly</small><strong id="yearly">$24,000</strong></div>
+<div class="stat"><small>Views Entered</small><strong id="viewCount">1,000,000</strong></div>
+<div class="stat"><small>Revenue Per 100K Views</small><strong id="per100k">$200</strong></div>
 </div>
-<div class="stat">
-<small>Estimated Yearly</small>
-<strong id="yearly">$24,000</strong>
-</div>
-<div class="stat">
-<small>Views Entered</small>
-<strong id="viewCount">1,000,000</strong>
-</div>
-<div class="stat">
-<small>Revenue Per 100K Views</small>
-<strong id="per100k">$200</strong>
-</div>
-</div>
-
 <div class="disclaimer">
 These are illustrative estimates, not official or guaranteed platform rates. Actual RPM depends on audience, monetization eligibility, content format, advertiser demand and other factors. TikTok estimates apply only to qualified views in eligible programs. Website estimates use monetized pageviews.
 </div>
 </section>
 </div>
+</section>
 
-<footer>Creator RPM Calculator · Independent Estimation Tool · USD</footer>
+<section class="info-section" id="how-it-works">
+<div class="section-heading">
+<h2>How It Works</h2>
+<p>Get an estimated earnings result in three simple steps.</p>
+</div>
+<div class="info-grid">
+<div class="info-card">
+<div class="number">STEP 01</div>
+<h3>Choose Your Platform</h3>
+<p>Select YouTube, TikTok, Facebook or Website to calculate estimated earnings.</p>
+</div>
+<div class="info-card">
+<div class="number">STEP 02</div>
+<h3>Select Your Audience</h3>
+<p>Choose the country where your audience is located and select your content category.</p>
+</div>
+<div class="info-card">
+<div class="number">STEP 03</div>
+<h3>Enter Your Views</h3>
+<p>Enter your monthly views or pageviews. Your estimated revenue appears instantly.</p>
+</div>
+</div>
+</section>
+
+<section class="info-section">
+<div class="section-heading">
+<h2>Why Use Our RPM Calculator?</h2>
+<p>A simple way to explore potential creator revenue.</p>
+</div>
+<div class="info-grid">
+<div class="info-card">
+<div class="platform-icon">🌍</div>
+<h3>Country-Based Estimates</h3>
+<p>Explore how audience location can affect estimated advertising revenue.</p>
+</div>
+<div class="info-card">
+<div class="platform-icon">📊</div>
+<h3>Category-Based RPM</h3>
+<p>Compare illustrative RPM estimates across different content categories.</p>
+</div>
+<div class="info-card">
+<div class="platform-icon">⚡</div>
+<h3>Instant Calculation</h3>
+<p>Change your inputs and see updated monthly and yearly estimates instantly.</p>
+</div>
+</div>
+</section>
+
+<section class="faq-section" id="faq">
+<div class="section-heading">
+<h2>Frequently Asked Questions</h2>
+<p>Learn more about RPM and estimated creator earnings.</p>
+</div>
+<div class="faq-list">
+<details>
+<summary>What is RPM?</summary>
+<p>RPM means Revenue Per Mille. It represents estimated revenue earned per 1,000 views or pageviews, depending on the platform and measurement method.</p>
+</details>
+<details>
+<summary>How does this calculator estimate earnings?</summary>
+<p>It uses illustrative RPM assumptions based on the selected platform, audience country and content category. It multiplies your views by the estimated RPM and divides by 1,000.</p>
+</details>
+<details>
+<summary>Are these official platform RPM rates?</summary>
+<p>No. These are illustrative estimates, not official or guaranteed rates. Your actual earnings may be different.</p>
+</details>
+<details>
+<summary>Why does audience country matter?</summary>
+<p>Advertising demand and advertiser spending vary across countries. This can affect the revenue creators receive from monetized content.</p>
+</details>
+<details>
+<summary>Does TikTok calculate all views as qualified views?</summary>
+<p>No. TikTok Creator Rewards eligibility rules apply. The estimate is intended for qualified views on eligible videos, not every video view.</p>
+</details>
+<details>
+<summary>Can I use this calculator for website earnings?</summary>
+<p>Yes. Select Website and enter your monthly monetized pageviews to get an illustrative revenue estimate.</p>
+</details>
+</div>
+</section>
+
+<section class="cta">
+<h2>Ready to Estimate Your Earnings?</h2>
+<p>Choose your platform and discover your estimated creator revenue.</p>
+<a href="#calculator" class="primary-btn">Use Free Calculator →</a>
+</section>
+
+<footer>
+<div class="footer-inner">
+<div>© 2026 Creator RPM Calculator. Independent estimation tool.</div>
+<div>Estimates are illustrative and shown in USD.</div>
+</div>
+</footer>
 </div>
 
 <script>
@@ -150,18 +315,10 @@ function countryFactor(code){
 }
 
 const rates={
- YouTube:{
- Entertainment:2,Finance:12,Technology:5.5,Education:4.5,Gaming:2.2,Health:5.5,Business:8,News:2.5,Movies:1.8,Food:3.2,Travel:4.5,Lifestyle:3,Sports:2.8,Beauty:3.2,Parenting:3.5,Automotive:5
- },
- TikTok:{
- Entertainment:.45,Finance:.75,Technology:.60,Education:.55,Gaming:.35,Health:.50,Business:.65,News:.25,Movies:.25,Food:.35,Travel:.45,Lifestyle:.35,Sports:.30,Beauty:.40,Parenting:.35,Automotive:.45
- },
- Facebook:{
- Entertainment:1.2,Finance:4.5,Technology:2.8,Education:2.4,Gaming:1,Health:2.5,Business:3.8,News:1.1,Movies:.9,Food:1.8,Travel:2.2,Lifestyle:1.6,Sports:1.3,Beauty:1.8,Parenting:1.7,Automotive:2.5
- },
- Website:{
- Entertainment:4,Finance:22,Technology:12,Education:8,Gaming:5,Health:12,Business:18,News:5,Movies:3,Food:7,Travel:10,Lifestyle:6,Sports:6,Beauty:7,Parenting:6,Automotive:11
- }
+ YouTube:{Entertainment:2,Finance:12,Technology:5.5,Education:4.5,Gaming:2.2,Health:5.5,Business:8,News:2.5,Movies:1.8,Food:3.2,Travel:4.5,Lifestyle:3,Sports:2.8,Beauty:3.2,Parenting:3.5,Automotive:5},
+ TikTok:{Entertainment:.45,Finance:.75,Technology:.60,Education:.55,Gaming:.35,Health:.50,Business:.65,News:.25,Movies:.25,Food:.35,Travel:.45,Lifestyle:.35,Sports:.30,Beauty:.40,Parenting:.35,Automotive:.45},
+ Facebook:{Entertainment:1.2,Finance:4.5,Technology:2.8,Education:2.4,Gaming:1,Health:2.5,Business:3.8,News:1.1,Movies:.9,Food:1.8,Travel:2.2,Lifestyle:1.6,Sports:1.3,Beauty:1.8,Parenting:1.7,Automotive:2.5},
+ Website:{Entertainment:4,Finance:22,Technology:12,Education:8,Gaming:5,Health:12,Business:18,News:5,Movies:3,Food:7,Travel:10,Lifestyle:6,Sports:6,Beauty:7,Parenting:6,Automotive:11}
 };
 
 function money(value){
